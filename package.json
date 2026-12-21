@@ -20,5 +20,10 @@
   "homepage": "https://github.com/rchowd9/ChunckLock#readme",
   "dependencies": {
     "libsodium-wrappers-sumo": "^0.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
