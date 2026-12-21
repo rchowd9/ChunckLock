@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/rchowd9/ChunckLock/issues"
   },
-  "homepage": "https://github.com/rchowd9/ChunckLock#readme"
+  "homepage": "https://github.com/rchowd9/ChunckLock#readme",
+  "dependencies": {
+    "libsodium-wrappers-sumo": "^0.8.4"
+  }
 }
