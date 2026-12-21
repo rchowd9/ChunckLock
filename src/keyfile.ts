@@ -34,3 +34,10 @@ export async function deriveStreamKey(params: {
   sodium.memzero(combined);
   return finalKey;
 }
+
+export async function createKeyfile(outputPath: string): Promise<void> {
+  await sodium.ready;
+  const bytes = sodium.randombytes_buf(32);
+  await fs.promises.writeFile(outputPath, bytes, { mode: 0o600 });
+  sodium.memzero(bytes);
+}
