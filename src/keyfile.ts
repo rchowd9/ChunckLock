@@ -23,3 +23,14 @@ export async function deriveStreamKey(params: {
   if (!params.keyfilePath) {
     return pwKey;
   }
+
+  const keyfileBytes = await fs.promises.readFile(params.keyfilePath);
+  const combined = new Uint8Array(pwKey.length + keyfileBytes.length);
+  combined.set(pwKey, 0);
+  combined.set(keyfileBytes, pwKey.length);
+
+  const finalKey = sodium.crypto_generichash(keyLen, combined);
+  sodium.memzero(pwKey);
+  sodium.memzero(combined);
+  return finalKey;
+}
