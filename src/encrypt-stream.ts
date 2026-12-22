@@ -42,3 +42,24 @@ export async function encryptFileStreaming(
       streamHeader: header,
     })
   );
+
+  const inStream = fs.createReadStream(inputPath, { highWaterMark: CHUNK_SIZE });
+  let pending = Buffer.alloc(0);
+
+  const writeFrame = (plainChunk: Uint8Array, isFinal: boolean) => {
+    const tag = isFinal
+      ? sodium.crypto_secretstream_xchacha20poly1305_TAG_FINAL
+      : sodium.crypto_secretstream_xchacha20poly1305_TAG_MESSAGE;
+
+    const cipherChunk = sodium.crypto_secretstream_xchacha20poly1305_push(
+      state,
+      plainChunk,
+      aad,
+      tag
+    );
+
+    const lenBuf = Buffer.alloc(4);
+    lenBuf.writeUInt32BE(cipherChunk.length, 0);
+    outStream.write(lenBuf);
+    outStream.write(Buffer.from(cipherChunk));
+  };
