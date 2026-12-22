@@ -28,3 +28,26 @@ export async function runBatch(params: {
     .filter((name) =>
       params.mode === "decrypt" ? name.endsWith(".enc") : !name.endsWith(".enc")
     );
+
+    const results: BatchResult[] = [];
+  let cursor = 0;
+
+  const worker = async () => {
+    while (cursor < files.length) {
+      const name = files[cursor++];
+      const src = path.join(params.inputDir, name);
+      const dstName =
+        params.mode === "encrypt" ? `${name}.enc` : name.replace(/\.enc$/, "");
+      const dst = path.join(params.outputDir, dstName);
+
+      try {
+        if (params.mode === "encrypt") {
+          await encryptFileStreaming(src, dst, params.passphrase, params.options);
+        } else {
+          await decryptFileStreaming(
+            src,
+            dst,
+            params.passphrase,
+            params.options?.keyfilePath
+          );
+        }
