@@ -52,3 +52,31 @@ export async function hashFileBlake2b(filePath: string): Promise<{
 function canonicalPayload(entries: ArtifactEntry[], createdAt: string): Uint8Array {
   return new TextEncoder().encode(JSON.stringify({ version: 1, createdAt, entries }));
 }
+
+export async function createSignedManifest(
+  files: Array<{ label: string; path: string }>,
+  publicKeyHex: string,
+  secretKeyHex: string
+): Promise<SignedManifest> {
+  await sodium.ready;
+
+  const entries: ArtifactEntry[] = [];
+  for (const f of files) {
+    const { sizeBytes, blake2bHex } = await hashFileBlake2b(f.path);
+    entries.push({ filename: f.label, sizeBytes, blake2bHex });
+  }
+
+  const createdAt = new Date().toISOString();
+  const payload = canonicalPayload(entries, createdAt);
+  const secretKey = new Uint8Array(Buffer.from(secretKeyHex, "hex"));
+  const sig = sodium.crypto_sign_detached(payload, secretKey);
+  sodium.memzero(secretKey);
+
+  return {
+    version: 1,
+    createdAt,
+    publicKeyHex,
+    entries,
+    signatureHex: Buffer.from(sig).toString("hex"),
+  };
+}
