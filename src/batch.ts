@@ -51,3 +51,18 @@ export async function runBatch(params: {
             params.options?.keyfilePath
           );
         }
+        results.push({ source: src, target: dst, ok: true });
+      } catch (err) {
+        results.push({
+          source: src,
+          target: dst,
+          ok: false,
+          error: err instanceof Error ? err.message : String(err),
+        });
+      }
+    }
+  };
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return results;
+}
