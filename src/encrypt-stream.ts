@@ -78,3 +78,10 @@ export async function encryptFileStreaming(
   } finally {
     sodium.memzero(key);
   }
+
+  await new Promise<void>((resolve, reject) => {
+    outStream.on("finish", resolve);
+    outStream.on("error", reject);
+    outStream.end();
+  });
+}
