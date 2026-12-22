@@ -21,3 +21,24 @@ export async function encryptFileStreaming(
   const salt = sodium.randombytes_buf(sodium.crypto_pwhash_SALTBYTES);
   const opsLimit = options.opsLimit ?? sodium.crypto_pwhash_OPSLIMIT_INTERACTIVE;
   const memLimit = options.memLimit ?? sodium.crypto_pwhash_MEMLIMIT_INTERACTIVE;
+
+  const key = await deriveStreamKey({
+    passphrase,
+    salt,
+    opsLimit,
+    memLimit,
+    keyfilePath: options.keyfilePath,
+  });
+
+  const { state, header } = sodium.crypto_secretstream_xchacha20poly1305_init_push(key);
+  const aad = buildAad(path.basename(inputPath));
+
+  const outStream = fs.createWriteStream(outputPath);
+  outStream.write(
+    encodeHeader({
+      salt,
+      opsLimit,
+      memLimit,
+      streamHeader: header,
+    })
+  );
