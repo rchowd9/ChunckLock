@@ -63,3 +63,18 @@ export async function encryptFileStreaming(
     outStream.write(lenBuf);
     outStream.write(Buffer.from(cipherChunk));
   };
+
+  try {
+    for await (const raw of inStream) {
+      pending = Buffer.concat([pending, raw as Buffer]);
+      while (pending.length > CHUNK_SIZE) {
+        const slice = pending.subarray(0, CHUNK_SIZE);
+        pending = Buffer.from(pending.subarray(CHUNK_SIZE));
+        writeFrame(slice, false);
+      }
+    }
+
+    writeFrame(pending, true);
+  } finally {
+    sodium.memzero(key);
+  }
