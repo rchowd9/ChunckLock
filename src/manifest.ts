@@ -80,3 +80,11 @@ export async function createSignedManifest(
     signatureHex: Buffer.from(sig).toString("hex"),
   };
 }
+
+export async function verifySignedManifest(manifest: SignedManifest): Promise<boolean> {
+  await sodium.ready;
+  const payload = canonicalPayload(manifest.entries, manifest.createdAt);
+  const sig = new Uint8Array(Buffer.from(manifest.signatureHex, "hex"));
+  const pub = new Uint8Array(Buffer.from(manifest.publicKeyHex, "hex"));
+  return sodium.crypto_sign_verify_detached(sig, payload, pub);
+}
