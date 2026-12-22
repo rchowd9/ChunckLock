@@ -14,7 +14,7 @@
     "libsodium-wrappers-sumo": "^0.7.15"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.8",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }
