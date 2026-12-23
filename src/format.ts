@@ -9,3 +9,23 @@ export interface HeaderMeta {
   memLimit: number;
   streamHeader: Uint8Array;
 }
+
+export function buildAad(filename: string): Uint8Array {
+  return new TextEncoder().encode(`ts-stream-crypt:v1:${filename}`);
+}
+
+export function encodeHeader(meta: HeaderMeta): Buffer {
+  const opsBuf = Buffer.alloc(8);
+  opsBuf.writeBigUInt64LE(BigInt(meta.opsLimit), 0);
+
+  const memBuf = Buffer.alloc(8);
+  memBuf.writeBigUInt64LE(BigInt(meta.memLimit), 0);
+
+  return Buffer.concat([
+    MAGIC,
+    opsBuf,
+    memBuf,
+    Buffer.from(meta.salt),
+    Buffer.from(meta.streamHeader),
+  ]);
+}
