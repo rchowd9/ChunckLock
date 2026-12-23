@@ -10,3 +10,14 @@ export async function constantTimeEquals(
   }
   return sodium.memcmp(a, b);
 }
+
+export async function computeMacHex(
+  message: Uint8Array,
+  keyHex: string
+): Promise<string> {
+  await sodium.ready;
+  const key = new Uint8Array(Buffer.from(keyHex, "hex"));
+  const mac = sodium.crypto_auth(message, key);
+  sodium.memzero(key);
+  return Buffer.from(mac).toString("hex");
+}
