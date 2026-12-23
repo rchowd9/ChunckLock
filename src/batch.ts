@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { encryptFileStreaming, type EncryptStreamOptions } from "./encrypt-stream.js";
-import { decryptFileStreaming } from "./decrypt-stream.js";
+import { decryptFileStreaming } from "./decrypt-stream.ts";
 
 export interface BatchResult {
   source: string;
