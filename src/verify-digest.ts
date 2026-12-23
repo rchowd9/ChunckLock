@@ -21,3 +21,16 @@ export async function computeMacHex(
   sodium.memzero(key);
   return Buffer.from(mac).toString("hex");
 }
+
+export async function verifyMacHex(
+  message: Uint8Array,
+  macHex: string,
+  keyHex: string
+): Promise<boolean> {
+  await sodium.ready;
+  const mac = new Uint8Array(Buffer.from(macHex, "hex"));
+  const key = new Uint8Array(Buffer.from(keyHex, "hex"));
+  const ok = sodium.crypto_auth_verify(mac, message, key);
+  sodium.memzero(key);
+  return ok;
+}
