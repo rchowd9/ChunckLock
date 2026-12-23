@@ -29,3 +29,33 @@ export function encodeHeader(meta: HeaderMeta): Buffer {
     Buffer.from(meta.streamHeader),
   ]);
 }
+
+export function decodeHeader(
+  buf: Buffer,
+  sodiumRef: typeof sodium
+): {
+  meta: HeaderMeta;
+  headerBytes: Buffer;
+} {
+  const saltLen = sodiumRef.crypto_pwhash_SALTBYTES;
+  const streamHdrLen = sodiumRef.crypto_secretstream_xchacha20poly1305_HEADERBYTES;
+  const totalLen = MAGIC.length + 16 + saltLen + streamHdrLen;
+
+  if (buf.length < totalLen) {
+    throw new Error("Truncated file header");
+  }
+  if (!buf.subarray(0, MAGIC.length).equals(MAGIC)) {
+    throw new Error("Invalid magic header");
+  }
+
+  let offset = MAGIC.length;
+  const opsLimit = Number(buf.readBigUInt64LE(offset));
+  offset += 8;
+  const memLimit = Number(buf.readBigUInt64LE(offset));
+  offset += 8;
+
+  const salt = new Uint8Array(buf.subarray(offset, offset + saltLen));
+  offset += saltLen;
+
+  const streamHeader = new Uint8Array(buf.subarray(offset, offset + streamHdrLen));
+  offset += streamHdrLen;
