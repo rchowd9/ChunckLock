@@ -59,3 +59,9 @@ export function decodeHeader(
 
   const streamHeader = new Uint8Array(buf.subarray(offset, offset + streamHdrLen));
   offset += streamHdrLen;
+
+  return {
+    meta: { salt, opsLimit, memLimit, streamHeader },
+    headerBytes: buf.subarray(0, totalLen),
+  };
+}
