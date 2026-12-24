@@ -1,0 +1,5 @@
+[build]
+  # Installs dependencies first when the build environment has not already done so.
+  command = "(test -x node_modules/.bin/vite || npm ci --include=dev) && npm run web:build"
+  # The browser app builds to web-dist; dist holds the compiled CLI.
+  publish = "web-dist"
