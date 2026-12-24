@@ -5,6 +5,9 @@ export default defineConfig({
   build: {
     target: "esnext",
   },
+  optimizeDeps: {
+    exclude: ["libsodium-wrappers-sumo"],
+  },
   resolve: {
     alias: [
       {
