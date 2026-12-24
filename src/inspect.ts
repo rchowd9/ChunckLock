@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import sodium from "libsodium-wrappers-sumo";
-import { decodeHeader, MAGIC } from "./format.ts";
+import { decodeHeader, MAGIC } from "./format.js";
 
 export interface HeaderSummary {
   magic: string;

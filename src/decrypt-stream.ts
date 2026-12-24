@@ -22,7 +22,7 @@ export async function decryptFileStreaming(
   const outStream = fs.createWriteStream(outputPath);
 
   let buffer = Buffer.alloc(0);
-  let state: sodium.StateAddress | null = null;
+  let state: ReturnType<typeof sodium.crypto_secretstream_xchacha20poly1305_init_pull> | null = null;
   let key: Uint8Array | null = null;
   let aad: Uint8Array | null = null;
   let sawFinal = false;
@@ -73,7 +73,7 @@ export async function decryptFileStreaming(
           cipherFrame,
           aad!
         );
-        if (!pulled) {
+        if (pulled === false) {
           cleanupAndFail(
             new Error("Authentication failed: corrupted frame, wrong AAD, or bad credentials")
           );
