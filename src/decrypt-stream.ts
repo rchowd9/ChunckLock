@@ -74,7 +74,7 @@ export async function decryptFileStreaming(
           aad!
         );
         if (pulled === false) {
-          cleanupAndFail(
+          return cleanupAndFail(
             new Error("Authentication failed: corrupted frame, wrong AAD, or bad credentials")
           );
         }
