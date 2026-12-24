@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "web:build": "vite build --outDir web-dist",
+    "web:build": "npx vite build --outDir web-dist",
     "web:dev": "vite",
     "dev": "tsx src/cli.ts",
     "test": "node --import tsx --test src/tamper.test.ts"
