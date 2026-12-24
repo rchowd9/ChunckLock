@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta
+      name="description"
+      content="Encrypt and decrypt files locally with ChunkLock."
+    />
+    <title>ChunkLock — Private file encryption</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="ChunkLock home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>ChunkLock</span>
+        </a>
+        <span class="header-note">Private by design</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">YOUR FILES STAY YOURS</p>
+          <h1>Lock it here.<br /><span>Keep it anywhere.</span></h1>
+          <p class="intro-copy">
+            Encrypt and decrypt files right in your browser. Your files and
+            passphrase never leave this device.
+          </p>
+        </section>
+
+        <section class="tool-card" aria-label="File encryption tool">
+          <div class="mode-tabs" role="tablist" aria-label="Choose an action">
+            <button
+              class="mode-tab is-active"
+              id="encrypt-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="crypto-panel"
+              data-mode="encrypt"
+            >
+              <span aria-hidden="true">↗</span> Encrypt
+            </button>
+            <button
+              class="mode-tab"
+              id="decrypt-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="crypto-panel"
+              data-mode="decrypt"
+            >
+              <span aria-hidden="true">↙</span> Decrypt
+            </button>
+          </div>
+
+          <form id="crypto-form" class="form-content" role="tabpanel" aria-labelledby="encrypt-tab">
+            <label class="field-label" for="file-input">Choose a file</label>
+            <label class="file-picker" for="file-input">
+              <span class="file-icon" aria-hidden="true">↑</span>
+              <span class="file-picker-copy">
+                <strong id="file-prompt">Drop a file here or browse</strong>
+                <span id="file-name">Any file type</span>
+              </span>
+              <input id="file-input" type="file" required />
+            </label>
+
+            <label class="field-label" for="output-name">Output file name</label>
+            <input
+              class="text-input"
+              id="output-name"
+              name="outputName"
+              type="text"
+              autocomplete="off"
+              required
+            />
+            <p class="field-hint" id="output-hint">
+              The encrypted file will use this name.
+            </p>
+
+            <label class="field-label" for="passphrase">Passphrase</label>
+            <input
+              class="text-input"
+              id="passphrase"
+              name="passphrase"
+              type="password"
+              autocomplete="new-password"
+              required
+            />
+            <p class="field-hint">Use a long, unique passphrase and keep it safe.</p>
+
+            <details class="keyfile-details">
+              <summary>Use an additional keyfile (optional)</summary>
+              <label class="file-picker keyfile-picker" for="keyfile-input">
+                <span class="file-picker-copy">
+                  <strong id="keyfile-name">Choose a keyfile</strong>
+                  <span>Required again to decrypt</span>
+                </span>
+                <input id="keyfile-input" type="file" />
+              </label>
+              <button class="text-button" id="generate-keyfile" type="button">
+                Generate a new keyfile
+              </button>
+            </details>
+
+            <button class="submit-button" id="submit-button" type="submit">
+              <span id="submit-label">Encrypt file</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">✓</span>
+            <p>
+              Processing happens on your device. Nothing is uploaded to a
+              server.
+            </p>
+          </div>
+        </section>
+
+        <p class="footnote">
+          ChunkLock uses authenticated encryption. Losing your passphrase or
+          keyfile means losing access to your data.
+        </p>
+      </main>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
