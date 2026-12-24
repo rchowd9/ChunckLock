@@ -52,7 +52,7 @@ export async function decryptFileStreaming(inputPath, outputPath, passphrase, ke
                 }
                 const pulled = sodium.crypto_secretstream_xchacha20poly1305_pull(state, cipherFrame, aad);
                 if (pulled === false) {
-                    cleanupAndFail(new Error("Authentication failed: corrupted frame, wrong AAD, or bad credentials"));
+                    return cleanupAndFail(new Error("Authentication failed: corrupted frame, wrong AAD, or bad credentials"));
                 }
                 outStream.write(Buffer.from(pulled.message));
                 if (pulled.tag === sodium.crypto_secretstream_xchacha20poly1305_TAG_FINAL) {
