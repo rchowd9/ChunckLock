@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { encryptFileStreaming } from "./encrypt-stream.js";
-import { decryptFileStreaming } from "./decrypt-stream.ts";
+import { decryptFileStreaming } from "./decrypt-stream.js";
 export async function runBatch(params) {
     const concurrency = Math.max(1, params.concurrency ?? 4);
     await fs.promises.mkdir(params.outputDir, { recursive: true });
